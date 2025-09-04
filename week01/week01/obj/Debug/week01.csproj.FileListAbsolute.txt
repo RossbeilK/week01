@@ -1,0 +1,8 @@
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\bin\Debug\week01.exe.config
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\bin\Debug\week01.exe
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\bin\Debug\week01.pdb
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\obj\Debug\week01.csproj.AssemblyReference.cache
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\obj\Debug\week01.csproj.CoreCompileInputs.cache
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\obj\Debug\week01.exe
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\obj\Debug\week01.pdb
+C:\Users\26028\OneDrive\Desktop\25Fall\Java Programming\week01\week01\obj\Debug\week01.exe.config
