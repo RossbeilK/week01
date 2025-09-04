@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COMP125 Assignment 5</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, button { margin: 5px 0; padding: 5px; }
+    label { display: block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>COMP125 Assignment 5</h1>
+
+  <form id="userForm">
+    <label>
+      Name:
+      <input type="text" id="name" required />
+    </label>
+    <label>
+      Email:
+      <input type="email" id="email" required />
+    </label>
+    <label>
+      Age:
+      <input type="number" id="age" required min="1" />
+    </label>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Query String Output:</h2>
+  <p id="queryOutput"></p>
+
+  <h2>Web Storage Options</h2>
+  <button onclick="saveToWebStorage()">Save to Web Storage</button>
+  <button onclick="clearWebStorage()">Clear Web Storage</button>
+
+  <h2>Cookie Options</h2>
+  <button onclick="saveToCookie()">Save to Cookie</button>
+  <button onclick="clearCookie()">Clear Cookie</button>
+  <button onclick="extendCookie()">Extend Cookie by 2 Hours</button>
+
+  <script>
+    // Handle form submission
+    document.getElementById("userForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const age = document.getElementById("age").value;
+
+      // Generate query string
+      const queryString = `?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&age=${encodeURIComponent(age)}`;
+      document.getElementById("queryOutput").textContent = queryString;
+    });
+
+    function saveToWebStorage() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const age = document.getElementById("age").value;
+
+      localStorage.setItem("name", name);
+      localStorage.setItem("email", email);
+      localStorage.setItem("age", age);
+      alert("Data saved to Web Storage!");
+    }
+
+    function clearWebStorage() {
+      localStorage.removeItem("name");
+      localStorage.removeItem("email");
+      localStorage.removeItem("age");
+      alert("Web Storage cleared!");
+    }
+
+    function saveToCookie() {
+      const name = localStorage.getItem("name");
+      const email = localStorage.getItem("email");
+      const age = localStorage.getItem("age");
+
+      const expireTime = new Date(Date.now() + 60 * 60 * 1000).toUTCString(); // 1 hour
+      document.cookie = `name=${name}; expires=${expireTime}; path=/`;
+      document.cookie = `email=${email}; expires=${expireTime}; path=/`;
+      document.cookie = `age=${age}; expires=${expireTime}; path=/`;
+
+      alert("Cookies saved!");
+    }
+
+    function clearCookie() {
+      document.cookie = "name=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      document.cookie = "email=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      document.cookie = "age=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      alert("Cookies cleared!");
+    }
+
+    function extendCookie() {
+      const cookies = document.cookie.split("; ");
+      cookies.forEach(cookie => {
+        const [key, value] = cookie.split("=");
+        const newExpireTime = new Date(Date.now() + 2 * 60 * 60 * 1000).toUTCString(); // 2 hours
+        document.cookie = `${key}=${value}; expires=${newExpireTime}; path=/`;
+      });
+      alert("Cookies extended by 2 hours!");
+    }
+  </script>
+</body>
+</html>
